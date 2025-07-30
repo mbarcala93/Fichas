@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "secciones_iNasas_previstas",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null, "nome": "iNasa" }, "geometry": { "type": "Point", "coordinates": [ -7.236168844387503, 43.566719322506707 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.229521052208713, 43.565582887478243 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.204135683682368, 43.560491172043228 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.235777344565753, 43.567363769688185 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.169200705108969, 43.553095344999548 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.189922747343228, 43.559324608939775 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.184791354843501, 43.5516190721047 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.23504201833182, 43.545319901452032 ] } },
+{ "type": "Feature", "properties": { "id": null, "nome": null }, "geometry": { "type": "Point", "coordinates": [ -7.203987847956219, 43.560522228903622 ] } }
+]
+}

@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "EBAR",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "nome": "BOMBEO POLIGONO INDUSTRIAL" }, "geometry": { "type": "Point", "coordinates": [ -7.77788305028367, 42.583454712832108 ] } },
+{ "type": "Feature", "properties": { "nome": "BOMBEO RESIDUALES CAMPO DE FUTBOL" }, "geometry": { "type": "Point", "coordinates": [ -7.779711273793372, 42.605056866702284 ] } },
+{ "type": "Feature", "properties": { "nome": "BOMBEO RESIDUALES RIO ASMA" }, "geometry": { "type": "Point", "coordinates": [ -7.763605326638285, 42.604503777462753 ] } }
+]
+}

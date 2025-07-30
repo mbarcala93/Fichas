@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+	{% for elemento in elementos %}
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+  <title>Ficha elemento {{elemento.tipo_elemento}}_{{elemento.id}}_{{elemento.cod_edar}}</title>
+	<link rel="stylesheet" href="static/css/leaflet.css" crossorigin=""/>
+	<link rel="icon" href="{{url_for('static', filename='/images/CZ_FAV.png')}}" type="image/png"/>
+	<script src="static/js/leaflet.js" crossorigin=""></script>
+	<link rel="stylesheet" href="{{url_for('static', filename='/css/estilo_imprimir.css')}}">
+	<script type="text/javascript">const mq = window.matchMedia( "(min-width: 968px)" );</script>
+</head>
+
+<body>
+	
+	<div class="cabecera">		
+		<div id="logos">
+			<div class="izquierda">
+				{% if elemento.cod_edar=='Bande' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_bande.png')}}" alt="augas">
+				{% endif %}
+				{% if elemento.cod_edar=='Barreiros' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_barreiros.png')}}" alt="augas">
+				{% endif %}
+				{% if elemento.cod_edar=='TOMI' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_tomino.png')}}" alt="augas">
+				{% endif %}
+				{% if elemento.cod_edar=='SIGU' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_oroso.png')}}" alt="augas">
+				{% endif %}
+				{% if elemento.cod_edar=='Rodeiro' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_rodeiro.png')}}" alt="augas">
+				{% endif %}
+				{% if elemento.cod_edar=='VALG' %}
+				<img id="logoConcello" src="{{url_for('static', filename='/images/logo_valga.png')}}" alt="augas">
+				{% endif %}
+			</div>
+			<div class="derecha">
+					<img id="logoAT" src="{{url_for('static', filename='/images/logoCZ.svg')}}" alt="AT">
+			</div>
+		</div>
+		<div class="nome_proxecto">
+			<div>
+				Auditoría da Rede de Saneamento do Concello de Oroso <br>
+				Inventario de Elementos Inspeccionados
+			</div>
+		</div>		
+	</div>
+
+	<div id="" class="pagina">
+		<div class="bloque">
+			<div class="rotulo">
+				Datos do elemento
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				<div class="">
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Tipo de elementos:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.tipo_elemento %}{{elemento.tipo_elemento}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">ID do {{elemento.tipo_elemento}}:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.id %}{{elemento.id}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Tipo de rede:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.tipo_agua_residual %}
+												{% if elemento.tipo_agua_residual == 0 %}
+												Augas fecais
+												{% elif elemento.tipo_agua_residual == 1 %}
+												Augas pluviais
+												{% elif elemento.tipo_agua_residual == 2 %}
+												Unitaria
+												{% endif %}												
+												{% else %}Descoñecida{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Material do {{elemento.tipo_elemento}}:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.material %}{{elemento.material}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Condicións climáticas:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.clima %}
+												{% if elemento.clima == 1 %}
+												Soleado
+												{% elif elemento.clima == 2 %}
+												Nubrado
+												{% elif elemento.clima == 3 %}
+												Choiva leve
+												{% elif elemento.clima == 4 %}
+												Choiva forte
+												{% endif %}												
+												{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+				</div>
+
+				<div class="">
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Profundidade:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.altura %}{{elemento.altura}} m{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Diámetro:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.diametro %}{{elemento.diametro}} cm{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Data de rexistro:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if elemento.fecha %}
+								{{ elemento.fecha[6:8] }}/{{ elemento.fecha[4:6] }}/{{ elemento.fecha[0:4] }}
+								{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Coord. X (UTM ETRS89):</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if coordenadas.coorde %}{{coordenadas.coorde[0] | int }}{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Coord. Y (UTM ETRS89):</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">
+							{% if coordenadas.coorde %}{{coordenadas.coorde[1] | int }}{% endif %}</span><br class="largo">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="rotulo3">Localización do {{elemento.tipo_elemento}}</div>
+			<div class="contenido_bloque grid_columnaFP">				
+				<div class="">
+					<img id="foto_elemento_principal" src="/static_p/fotos/{% if not elemento.foto_principal %}sin_foto.png{% else %}{{elemento.ruta_foto}}{% endif %}" alt="Foto">
+					<div>
+						<span class="etiquetaF">Foto principal </span>
+					</div>
+				</div>
+				<div class="">				
+				<div id="mapid" class="mapa_pequeno_principal"></div>
+				<div>
+					<span class="etiquetaMapa">Xeolocalización do {{elemento.tipo_elemento}} {{elemento.id}} </span>
+				</div>
+				</div>
+			</div>
+		
+					
+		</div>
+	</div>
+	<!--#########################################################################################################################################################-->
+													<!--CODIGO PARA INSPECCIONES DEL ELEMENTO-->
+	<!--#########################################################################################################################################################-->
+	{% for inspeccion in inspeccions %}
+	
+	<div class="hueco saltopagina">	</div>
+		<div class="cabecera">
+			<!-- <div class="encabezado" style=""> -->
+			<div id="logos">
+				<div class="izquierda">
+					{% if datos_elemento.cod_edar=='Bande' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_bande.png')}}" alt="augas">
+					{% endif %}
+					{% if datos_elemento.cod_edar=='Barreiros' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_barreiros.png')}}" alt="augas">
+					{% endif %}
+					{% if datos_elemento.cod_edar=='TOMI' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_tomino.png')}}" alt="augas">
+					{% endif %}
+					{% if datos_elemento.cod_edar=='SIGU' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_oroso.png')}}" alt="augas">
+					{% endif %}
+					{% if datos_elemento.cod_edar=='Rodeiro' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_rodeiro.png')}}" alt="augas">
+					{% endif %}
+					{% if datos_elemento.cod_edar=='VALG' %}
+					<img id="logoConcello" src="{{url_for('static', filename='/images/logo_valga.png')}}" alt="augas">
+					{% endif %}
+				</div>
+				<div class="derecha">
+					<img id="logoAT" src="{{url_for('static', filename='/images/logoCZ.svg')}}" alt="AT">
+				</div>
+			</div>
+			<div class="nome_proxecto">
+				<div>
+					Auditoría da Rede de Saneamento do Concello de Oroso <br>
+					Inventario de Elementos Inspeccionados
+				</div>					
+			</div>
+			<!-- </div> -->
+
+			
+		</div>
+		<div id="" class="pagina2">
+		<div class="bloque">
+			<div class="rotuloINSP">
+				{{datos_elemento.tipo_elemento}} {{datos_elemento.id}} - Inspección I{{'%02d' %(loop.index)}}
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				
+				<div class="">
+					<div class="rotuloINV">Datos da inspección</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Estado do elemento:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if inspeccion.estado %}
+								{% if inspeccion.estado == 0 %}
+								Non afectado
+								{% elif inspeccion.estado == 1 %}
+								Afectado
+								{% elif inspeccion.estado == 2 %}
+								Crítico
+								{% endif %}												
+								{% else %}Descoñecido{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Data de inspección:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if inspeccion.fecha %}
+								{{ inspeccion.fecha[6:8] }}/{{ inspeccion.fecha[4:6] }}/{{ inspeccion.fecha[0:4] }}							
+								{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Hora da inspección:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if inspeccion.hora %}{{inspeccion.hora}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Observacións do inspector:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if inspeccion.comentarios %}{{inspeccion.comentarios}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+				</div>	
+				<div class="">
+					{% if num_med == 0 %}
+					<div class="rotuloINV">Medicións da inspección</div>
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Condutividade:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">- µS/cm</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="etiqueta">Turbidez:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">- NTU</span><br class="largo">
+						</div>
+					</div>
+					{% endif %}
+					{% if num_med != 0 %}		
+					<div class="rotuloINV">Medicións da inspección</div>		
+					{% for medicion in mediciones if medicion.id_inspeccion == inspeccion.id%}
+					
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">{{medicion.etiqueta}}:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if medicion.valor %}{{medicion.valor}}{% else %}-{% endif %} {{medicion.unidades}}</span><br class="largo">
+						</div>
+					</div>
+					{% endfor %}
+					{% endif %}					
+				</div>
+			</div>
+			<div class="contenido_bloque grid_columna1">
+					<div class="rotuloINV">Fotos da inspección</div>
+			</div>
+			{% if fotografias[inspeccion.id] < 3 %}
+			<div class="contenido_bloque grid_columna2">
+			{% elif fotografias[inspeccion.id] < 10 %}
+			<div class="contenido_bloque grid_columna3">	
+			{%else%}
+			<div class="contenido_bloque grid_columna4">	
+			{% endif %}
+			{% for foto in fotos if foto.id_tabla == inspeccion.id %}
+				<div class="">					
+					<div class="contenido_bloqueINSP grid_columnaINSP">				
+						<div class="contenedor_foto">
+							<img id="foto_elemento_inspeccion" src="/static_p/fotos/{% if not datos_elemento.foto_principal %}sin_foto.png{% else %}{{foto.ruta}}{% endif %}" alt="Foto">
+						</div>
+						<div>
+							<span class="etiquetaF">Foto {{foto.etiqueta}}</span>
+						</div>						
+					</div>					
+				</div>
+			{% endfor %}	
+				
+				</div>	
+			</div>
+		</div>
+
+		</div>
+		{% endfor %}
+
+	<script src="static/js/mapa_base.js" crossorigin=""></script>
+	<script>{% include "js/mapa_" + resultados.mapa + ".js" %}</script>
+</body>
+{% endfor %}

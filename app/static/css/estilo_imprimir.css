@@ -1,0 +1,624 @@
+@font-face {
+    font-family: 'etelka_light_proregular';
+    src: url('/static/tipos/etelka-light-pro_16165-webfont.woff2') format('woff2'),
+         url('/static/tipos/etelka-light-pro_16165-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+  font-family: 'etelka_bold';
+  src: url('/static/tipos/EtelkaTextPro-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+   font-family: 'Material Icons';
+   font-style: normal;
+   font-weight: 400;
+   src: url(/static/tipos/MaterialIcons-Regular.woff2) format('woff2'),
+        url(/static/tipos/MaterialIcons-Regular.ttf) format('truetype');
+}
+
+
+@page {
+  size: landscape;
+  /*size: a4;*/ /*elexir se imprimir ficha en evrtical ou horizontal*/
+  margin:0;
+}
+
+body {
+  /* counter-reset: page; */
+  font: normal normal normal 90% "etelka_light_proregular", Arial, Verdana, sans-serif;
+  word-spacing: normal;
+  /*transform: rotate(90deg);*/
+}
+div.saltopagina {
+  page-break-before:always;
+}
+
+
+page {
+  background: white;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 0.5cm;
+}
+
+page[size="landscape"] {/*elexir se imprimir ficha en vertical (A4) ou horizontal (landscape)*/
+  width: 210mm;
+  height: 297cm;
+}
+.encabezado {
+  /* padding: 10px 0 0 0; */
+  height: 2cm;
+  width: 100%;
+}
+#logoCZ {
+  height: 70px;
+  margin-top: -5px;
+}
+#logos {
+  height: 50px;
+}
+
+#logoXunta {
+  width: 150px;
+}
+#logoAT {
+  width: 150px;
+}
+
+#logoConcello {
+  width:125px;
+  height: 45px;
+}
+
+.nome_proxecto {
+  font-size: 16px;
+  font-family: "etelka_light_proregular", Helvetica, Arial, Verdana, sans-serif;
+  background-color: rgb(67,	112,	150);
+  text-align: center;
+  font-family: 'etelka_bold';
+  padding: 10px;
+  color: white;
+}
+.nome_proxecto > div {
+  max-width:600px;
+  margin: auto;
+}
+
+.hueco {
+  height: 0.02cm
+}
+
+.hueco2 {
+  height: 0.05cm
+}
+
+.hueco2INSP {
+  height: 0.01cm
+}
+
+.cabecera {
+  width: 210mm;
+  /* position: fixed; */
+  top: 2cm;
+  margin: 1cm 1cm auto 1cm;
+}
+
+.cabecera2 {
+  width: 210mm;
+  /* position: fixed; */
+  top: 2cm;
+  margin: 0cm 0cm auto 0cm;
+}
+
+.cabecera3 {
+  width: 290mm;
+  /* position: fixed; */
+  top: 2cm;
+  margin: 6px 1cm auto 1cm;
+}
+
+.cabecera3INSP {
+  width: 290mm;
+  /* position: fixed; */
+  top: 2cm;
+  margin: 6px 1cm auto 1cm;
+}
+
+.pie_pagina {
+  position: absolute;
+  bottom: 1.0cm;
+  right: 1.6cm;
+}
+.pagina, .pagina2, .pagina3 {
+  width: 210mm;
+  height: 260mm;
+  /* height: 297mm; */
+  position: relative;
+  padding: 0cm 1cm 0cm 1cm;
+  /* top: 4cm; */
+}
+
+.pagina4 {
+  width: 290mm;
+  height: 185mm;
+  /* height: 297mm; */
+  position: relative;
+  padding: 0cm 1cm 0cm 1cm;
+  /* top: 4cm; */
+}
+
+.paginaINSP {
+  width: 210mm;
+  /* height: 297mm; */
+  position: relative;
+  padding: 0cm 0cm 0cm 0cm;
+  /* top: 4cm; */
+}
+
+/* .pagina2 {
+  top: 4.2cm;
+}
+
+@-moz-document url-prefix() {
+  .pagina2 {
+    left: -0.2cm;
+  }
+} */
+
+.columna {
+  line-height: 15px;
+  display:flex;
+  align-items: center;
+  margin: 0 0 1.5px 0;
+
+}
+
+
+
+.columnaC {
+  line-height: 15px;
+  margin-left: 0px;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.columnaM {
+  line-height: 15px;
+  text-align: left;
+  display:flex;
+  align-items: center;
+  margin-left: 8px;
+  
+}
+
+
+.etiqueta {
+  font-size: 80%;
+  font-family: 'etelka_bold';
+  margin: 0 0 1.5px 0;
+  vertical-align: top;
+}
+
+.etiquetaF {
+  font-size: 75%;
+  font-family: 'etelka_bold';
+  text-align: center;
+  vertical-align:sub;
+  
+}
+
+.etiquetaH {
+  font-size: 75%;
+  text-align: center;
+  vertical-align:top;
+  
+}
+
+.etiquetaMapa {
+  font-size: 75%;
+  font-family: 'etelka_bold';
+  text-align: center;
+  vertical-align:sub;  
+}
+
+.etiquetaFoto {
+  font-size: 75%;
+  font-family: 'etelka_bold';
+  text-align: center;
+  vertical-align:top;  
+}
+
+.valor {
+  font-size: 75%;
+  margin: 0 0 1.5px 0;
+  
+}
+
+br.largo {
+  margin: 5px 0 0 0;
+}
+
+.rotulo {
+  margin: 0 0 0 0;
+  padding: 2px;
+  background-color: rgb(67,	112,	150);
+  color: white;
+  text-align: center;
+  font-family: 'etelka_bold';
+  font-size: 85%;
+}
+
+.rotuloHZ {
+  margin: 0px 0 0px 0;
+  padding: 0px;
+  background-color: rgb(213,	236,	255);
+  color: black;
+  text-align: center;
+  font-family: 'etelka_bold';
+}
+
+.rotulo2 {
+  margin: 0 0 0 0;
+  padding: 2px;
+  background-color: rgb(67,	112,	150);
+  color: white;
+  text-align: center;
+  font-family: 'etelka_bold';
+}
+
+.rotulo3 {
+  margin: 0 0 0 0;
+  padding: 0px;
+  background-color: rgb(213,	236,	255);
+  color: black;
+  text-align: center;
+  vertical-align: center;
+  font-family: 'etelka_bold';
+  font-size: 80%;
+}
+
+.rotulo3HZ {
+  margin: 0px 0px 0px 0px;
+  padding: 0px;
+  background-color: rgb(213,	236,	255);
+  color: black;
+  text-align: center;
+  vertical-align: center;
+  font-family: 'etelka_bold';
+  font-size: 80%;
+}
+
+.rotuloINSP {
+  margin: 10px 0 5px 0;
+  padding: 2px;
+  background-color: rgb(56,	101,	0);
+  color: white;
+  text-align: center;
+  font-family: 'etelka_bold';
+}
+
+.rotuloINSPHZ {
+  margin: 5px 0 5px 0;
+  padding: 2px;
+  background-color: rgb(214, 220, 228);
+  color: black;
+  text-align: center;
+  font-family: 'etelka_bold';
+}
+
+
+.rotuloINV {
+  margin: 0 0 5px 0;
+  padding: 2px;
+  background-color: rgb(183,	226,	0);
+  color: black;
+  text-align: center;
+  font-family: 'etelka_bold';
+}
+
+.grande {
+  font-size: 150%;
+}
+
+.izquierda {
+  float:left;
+  margin-left: 10px;
+}
+.derecha {
+  float:right;
+  margin-right: 10px;
+}
+
+.linea {
+  margin: 10px 0 10px 0;
+  border-top: solid 1px #ccc;
+}
+
+.grid_container, .contenido_bloque, .contenido_sub_bloque {
+  display: grid;
+  grid-gap: 3.5px 2px;
+  margin: 0 0 5px 0;
+}
+
+.contenido_bloque {
+  margin: 10px;
+}
+
+.contenido_bloqueCQ {
+  margin: 10px;
+}
+
+.contenido_bloqueINSP {
+  padding: 0px;
+}
+
+.contenido_sub_bloque {
+  margin: 0 0 0px 0px ;
+}
+
+.grid_columna1 {
+  grid-template-columns: auto;
+  margin: 1px 10px 0 10px;
+}
+.grid_columna2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid_columna2AC {
+  vertical-align: top;
+  grid-template-columns: 1fr 1fr;
+}
+.grid_columna2HZ {
+  grid-template-columns: 65% 35%;
+}
+
+.grid_columnaINSP {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 0px;
+}
+.grid_columna3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.grid_columna4HZ {
+  grid-template-columns: 15% 10% 25% 49.4%;
+  margin: 2.5px 10px 2.5px 10px;
+  text-align:center
+}
+
+.grid_columna4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.grid_columna5 {
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.grid_columna6 {
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+/*NOVO*/
+.grid_columnaHZ {
+  grid-template-columns: 25% 74.5%;
+  margin: 5px 10px 0 10px;
+}
+
+.grid_columna3CQ_HZ {
+  grid-template-columns:51.5% 24% 24%;
+  margin: 2.5px 10px 2.5px 10px;
+}
+
+/* .grid_columna_analiticas {
+  grid-template-columns: 25% auto;
+} */
+
+.contenido_bloque.grid_columna2 {
+  grid-gap: 15px;  
+}
+
+.contenido_bloque.grid_columna2 {
+  grid-gap: 5px;  
+}
+
+.contenido_bloque.grid_columnaFP {
+  grid-template-columns: 29% 70%;
+  text-align: center;
+  vertical-align: sub;
+}
+
+.contenido_bloque.grid_columnaFP_HZ {
+  grid-template-columns: 25% 74.5%;
+  margin: 0 0 0 10px;
+  text-align: center;
+  vertical-align: top;
+}
+
+.contenido_bloque.grid_columnaCQ {
+  margin-top: auto;
+  margin-left: auto;
+  padding-top: 0px;
+  grid-template-columns: 1fr 1fr;
+  height: 350px;
+  width: 773.7px;
+}
+
+.contenido_bloque.grid_columnaCQ_HZ {
+  margin-top: auto;
+  margin-left: auto;
+  padding-top: 0px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.contenido_bloqueINSP.grid_columnaINSP {
+  
+  grid-gap: 15px;
+  display: block;
+  text-align:center;
+}
+
+.contenido_sub_bloque.grid_columna2 {
+  grid-template-columns: 39% 60%;
+}
+
+.contenido_sub_bloque.grid_columna_hz {
+  grid-template-columns: 33% 66%;
+}
+
+
+.verde {
+  color: #21a45a;
+}
+
+.rojo {
+  color: rgb(200,40,100);
+}
+
+.amarillo {
+  color: rgb(200,150,40);
+}
+
+.gris {
+  color: rgb(40, 40, 40);
+}
+
+td.verde {
+  background-color: #21a45a45;
+}
+
+td.rojo {
+  background-color: rgb(200,40,100,0.2);
+}
+
+td.amarillo {
+  background-color: rgb(200,150,40, 0.2);
+}
+
+td.gris {
+  background-color: rgb(40,40,40, 0.2);
+}
+
+td.cursiva {
+  font-style: italic;
+}
+
+.contenedor_foto {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align:center;
+  
+
+}
+
+
+
+.contenedor_croquis {
+  width: 305px;
+  height: 305px; 
+  text-align: center;  
+  vertical-align:sub;
+  margin: 25px auto auto auto;
+  
+}
+
+.contenedor_croquis_HZ {
+  width: 100%;
+  height: 100%; 
+  text-align: center;
+  margin-top: 0%;
+  padding-top: 0%;
+  border-top: 0%;
+  
+}
+
+
+
+#foto_industria {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 100%;
+  border: 1px solid #dadce0;
+}
+
+#foto_elemento_principal {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 6cm;
+  border: 1px solid #dadce0;
+
+}
+
+#foto_elemento_principal_HZ {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 5cm;
+  border: 1px solid #dadce0;
+}
+
+#foto_elemento_inspeccion {
+  /* margin: 20px 0 20px 0; */
+  width: 80%;
+  max-height: 80%;
+  border: 1px solid #dadce0;
+}
+
+.mapa_pequeno {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 5.5cm;
+}
+
+.mapa_pequeno_principal {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 6cm;
+  border: 1px solid #dadce0;
+}
+
+.mapa_pequeno_principal_HZ {
+  /* margin: 10px 0 10px 0; */
+  width: 100%;
+  height: 5cm;
+  border: 1px solid #dadce0;
+}
+
+.tabla_resultados > table {
+  text-align: center;
+}
+.encabezado_tabla {
+  text-align: left;
+  font-family: 'etelka_bold';
+}
+
+.tabla_evaluacion > table {
+  font-size: 75%;
+  border-collapse: collapse
+}
+.tabla_evaluacion > table > tbody > tr > td {
+  border: solid 1px #888;
+
+}
+.tabla_evaluacion > table > tbody > tr > td.cabecera_vertical {
+  writing-mode: sideways-lr;
+  font-family: 'etelka_bold';
+  font-size: 100%;
+  padding-right: 15px;
+  margin-right: 1px;
+  border-left: None;
+  border-top: None;
+  border-bottom: None;
+}
+td.centrado {
+  text-align: center;
+}
+
+table.celda_ancha > tbody > tr > td {
+  padding: 5px 10px;
+}

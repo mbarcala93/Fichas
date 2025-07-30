@@ -1,0 +1,5 @@
+select e.* from elementos e inner join inspecciones i on e.id = i.id_elemento where i.fecha > '20230000' and e.cod_edar = 'VALG'
+
+select e.* from elementos e inner join inspecciones i on e.id = i.id_elemento where i.fecha > '20230000' and e.cod_edar = 'TOMI' group by  e.id
+
+select i.* from inspecciones i left join elementos e on i.id_elemento = e.id where i.fecha > '20230000' and e.cod_edar = 'VALG'

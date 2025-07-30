@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "EDAR",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 319.0, "id": 249, "uuid": "10cc68c1-2f51-4a03-9027-a8b3f4c71341", "codigo": "27.016.13.01.01.0.E", "nome": "Chantada", "codigoeuro": "ES12270161301010E", "nomeuropeo": "CHANTADA", "idtipoorix": 1, "idvertidod": 0, "idarquetam": 1, "idcompacta": 0, "idsuminist": 1, "idmedcauda": 3, "idmedcau_1": 1, "idconsacce": 3, "idconsinst": 4, "idsproblem": null, "outrosprob": null, "idspretrat": "2,5", "primarionu": null, "idsprimari": null, "primarioou": null, "secundario": null, "idssecunda": "2,9", "idssecun_1": null, "idssecun_2": null, "secundar_1": null, "idsterciar": null, "idtratanut": 1, "idstratame": "1,3", "iddixestio": 0, "iddestinol": 2, "idorixelod": null, "lodosexter": null, "lodosaida": 462.46, "lodoedarde": null, "logoxestor": "COMPOST GALICIA", "lododistan": 53.0, "lodocantid": null, "heqdesenho": 8000.0, "caudalmedi": 2000.0, "qpuntasecu": null, "qpuntapret": 168.0, "residuospr": 6.62, "qmediotrat": null, "reactivosc": null, "potenciain": null, "consumoele": 246633.0, "hequrbanos": 4913.0, "hequrban_1": 2020.7324996935345, "heqindustr": null, "heqindus_1": null, "codigoorix": "CHAN", "idfontedat": 3, "xue": 601571.000006138, "yue": 4717734.9999503102, "xsicedar": null, "ysicedar": null, "codigoconc": 27016, "idmasa": 855, "idsistemae": 17, "idvertido": 1516, "uuidvertid": "484895d9-f3bb-4330-9f17-9be440a07714", "idaglomera": 249, "uuidaglome": "10cc68c1-2f51-4a03-9027-a8b3f4c71341" }, "geometry": { "type": "Point", "coordinates": [ -7.76176091494638, 42.605357762348092 ] } }
+]
+}

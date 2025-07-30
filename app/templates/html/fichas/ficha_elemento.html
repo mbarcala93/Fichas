@@ -1,0 +1,301 @@
+<div class="panel ficha ficha{{elemento.id}}">
+  <div id="foto_principal" class="foto foto_principal">
+    <img src="/static_p/fotos/{% if not elemento.ruta %}sin_foto.png" {% else %}{{elemento.ruta}}" onclick="ampliaImagen('{{elemento.ruta}}')" class="clicable"{% endif %} alt="Foto">
+  </div>
+  <div class="datos_principales">
+    <span onclick="ocultaFicha('elemento')" class="material-icons derecha">visibility_off</span>
+    <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={{elemento.geometria[1:-1]}}" target="_blank"><span class="material-icons derecha">explore</span></a>
+    <span class="titulo_ficha t_ficha confirma">Cod. {{resultados.ficha[0] | upper}}{{elemento.id}}</span>
+    <br><i>{{elemento.cod_edar}}</i>
+  </div>
+  <div class="linea"></div>
+
+
+  <span class="invisible confirmar clicable">
+    <h3 class="titulo_ficha t_ficha confirma">Resumo de cambios:</h3>
+  </span>
+  {% if resultados.permiso %}<span id="boton_editar" onclick="modoEdicionVisor({{elemento.id}})" class="material-icons derecha">edit</span>{% endif %}
+
+
+  <span id="formulario">
+    <span class="titulo_ficha t_ficha">Datos {% if elemento.tipo_elemento %} do {{elemento.tipo_elemento | lower}}{% endif %}<br></span>
+
+    <span id="etiqueta-1" class="etiqueta etiq editar{{elemento.id}}">Data creación<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.fecha %}{{elemento.fecha | fecha_bonita }}{% else %}-{% endif %}<br></span>
+
+    <span id="etiqueta-2" class="etiqueta etiq editar{{elemento.id}}">Inspector<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.inspector %}{{elemento.inspector}}{% else %}-{% endif %}<br></span>
+
+    <span id="etiqueta-3" class="etiqueta etiq invisible editar{{elemento.id}}">Tipo de elemento<br></span>
+    <input id="valor-3" type="text" class="ficha_ valor val invisible" name="tipo_elemento" value="{% if elemento.tipo_elemento %}{{elemento.tipo_elemento}}{% endif %}"><br class="val valor invisible">
+    <div class="grid_container grbot grid_botonera2 invisible editar{{elemento.id}}">
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'Pozo' %}pulsado{% endif %}" onclick="editaInput('Pozo', 3, this, '')">Pozo</div>
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'EBAR' %}pulsado{% endif %}" onclick="editaInput('EBAR', 3, this, '')">EBAR</div>
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'PV medio' %}pulsado{% endif %}" onclick="editaInput('PV medio', 3, this, '')">PV medio</div>
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'PV industria' %}pulsado{% endif %}" onclick="editaInput('PV industria', 3, this, '')">PV industria</div>
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'Acometida' %}pulsado{% endif %}" onclick="editaInput('Acometida', 3, this, '')">Acometida</div>
+      <div class="boton panel bot boton-3 {% if elemento.tipo_elemento == 'EDAR' %}pulsado{% endif %}" onclick="editaInput('EDAR', 3, this, '')">EDAR</div>
+    </div>
+
+    <span id="etiqueta-4" class="etiqueta etiq">Profundidad (m)<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.altura %}{{elemento.altura}}{% else %}-{% endif %}<br></span>
+    
+    <div class="grid_container grbot grid_botonera3 editar{{elemento.id}} invisible">
+      <div class="boton panel bot boton-4" onclick="tecleaInput(1, 4, this, '')">1</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(2, 4, this, '')">2</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(3, 4, this, '')">3</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(4, 4, this, '')">4</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(5, 4, this, '')">5</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(6, 4, this, '')">6</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(7, 4, this, '')">7</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(8, 4, this, '')">8</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(9, 4, this, '')">9</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput('.', 4, this, '')">.</div>
+      <div class="boton panel bot boton-4" onclick="tecleaInput(0, 4, this, '')">0</div>
+      <div class="boton panel bot boton-4" onclick="$('#valor-4').val($('#valor-4').val().substring(0, $('#valor-4').val().length-1))"><span class="material-icons">backspace</span></div>
+    </div>
+    <input id="valor-4" type="text" class="ficha_ valor val invisible valor-4" name="altura" value="{% if elemento.altura %}{{elemento.altura}}{% endif %}"><br class="val valor valor-4 invisible">
+
+    <span id="etiqueta-6" class="etiqueta etiq">Tipo auga residual<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.tipo_agua_residual == 0 %}Fecais{% elif elemento.tipo_agua_residual == 1 %}Pluviais{% elif elemento.tipo_agua_residual == 2 %}Unitario{% elif elemento.tipo_agua_residual == 3 %}Descoñecido{% elif elemento.tipo_agua_residual == 4%}Industrial{% else %}-{% endif %}<br></span>
+    <input id="valor-6" type="text" class="ficha_ valor val invisible" name="tipo_agua_residual" value="{% if elemento.tipo_agua_residual %}{{elemento.tipo_agua_residual}}{% endif %}"><br class="val valor invisible">
+    <div class="grid_container grbot grid_botonera2 invisible editar{{elemento.id}}">
+      <div class="boton panel bot boton-6 {% if elemento.tipo_agua_residual == 0 %}pulsado{% endif %}" onclick="editaInput(0, 6, this, '')">Fecais</div>
+      <div class="boton panel bot boton-6 {% if elemento.tipo_agua_residual == 1 %}pulsado{% endif %}" onclick="editaInput(1, 6, this, '')">Pluviais</div>
+      <div class="boton panel bot boton-6 {% if elemento.tipo_agua_residual == 2 %}pulsado{% endif %}" onclick="editaInput(2, 6, this, '')">Unitario</div>
+      <div class="boton panel bot boton-6 {% if elemento.tipo_agua_residual == 3 %}pulsado{% endif %}" onclick="editaInput(3, 6, this, '')">Descoñecido</div>
+      <div class="boton panel bot boton-6 {% if elemento.tipo_agua_residual == 4 %}pulsado{% endif %}" onclick="editaInput(4, 6, this, '')">Industrial</div>
+    </div>
+
+    <span id="etiqueta-7" class="etiqueta etiq">Material<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.material %}{{elemento.material}}{% else %}-{% endif %}<br></span>
+    <input id="valor-7" type="text" class="ficha_ valor val invisible editar{{elemento.id}}" name="material" value="{% if elemento.material %}{{elemento.material}}{% endif %}"><br class="val valor invisible">
+    <div class="grid_container grbot grid_botonera2 invisible editar{{elemento.id}}">
+      <div class="boton panel bot boton-7 {% if elemento.material == 'Formigón' %}pulsado{% endif %}" onclick="editaInput('Formigón', 7, this, '')">Formigón</div>
+      <div class="boton panel bot boton-7 {% if elemento.material == 'Plástico' %}pulsado{% endif %}" onclick="editaInput('Plástico', 7, this, '')">Plástico</div>
+    </div>
+
+    <span id="etiqueta-8" class="etiqueta etiq">Condiciones climáticas<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.clima == 1 %}Soleado{% elif elemento.clima == 2 %}Nubrado{% elif elemento.clima == 3 %}Choiva leve{% elif elemento.clima == 4 %}Choiva forte{% else %}-{% endif %}<br></span>
+    <input id="valor-8" type="text" class="ficha_ valor val invisible" name="clima" value="{% if elemento.clima %}{{elemento.clima}}{% endif %}"><br class="val valor invisible">
+    <div class="grid_container grbot grid_botonera2 invisible editar{{elemento.id}}">
+      <div class="boton panel bot boton-8 {% if elemento.clima == 1 %}pulsado{% endif %}" onclick="editaInput('1', 8, this, '')">Soleado</div>
+      <div class="boton panel bot boton-8 {% if elemento.clima == 2 %}pulsado{% endif %}" onclick="editaInput('2', 8, this, '')">Nubrado</div>
+      <div class="boton panel bot boton-8 {% if elemento.clima == 3 %}pulsado{% endif %}" onclick="editaInput('3', 8, this, '')">Choiva leve</div>
+      <div class="boton panel bot boton-8 {% if elemento.clima == 4 %}pulsado{% endif %}" onclick="editaInput('4', 8, this, '')">Choiva forte</div>
+    </div>
+
+    <span id="etiqueta-9" class="etiqueta etiq">Diámetro (cm)<br></span>
+    <span class="editar{{elemento.id}}">{% if elemento.diametro %}{{elemento.diametro}}{% else %}-{% endif %}<br></span>
+    <div class="grid_container grbot grid_botonera3 editar{{elemento.id}} invisible">
+      <div class="boton panel bot boton-9" onclick="tecleaInput(1, 9, this, '')">1</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(2, 9, this, '')">2</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(3, 9, this, '')">3</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(4, 9, this, '')">4</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(5, 9, this, '')">5</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(6, 9, this, '')">6</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(7, 9, this, '')">7</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(8, 9, this, '')">8</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(9, 9, this, '')">9</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput('.', 9, this, '')">.</div>
+      <div class="boton panel bot boton-9" onclick="tecleaInput(0, 9, this, '')">0</div>
+      <div class="boton panel bot boton-9" onclick="$('#valor-9').val($('#valor-9').val().substring(0, $('#valor-9').val().length-1))"><span class="material-icons">backspace</span></div>
+    </div>
+    <input id="valor-9" type="text" class="ficha_ valor val invisible valor-9" name="diametro" value="{% if elemento.diametro %}{{elemento.diametro}}{% endif %}"><br class="val valor valor-9 invisible">
+
+    <div class="linea etiq"></div>
+    <span id="" class="material-icons derecha etiq expandeAcometidas" onclick="expandir('Acometidas')">expand_more</span>
+    <span id="" class="material-icons invisible expandeAcometidas derecha etiq" onclick="expandir('Acometidas')">expand_less</span>
+    <h3 class="etiq">Acometidas</h3>
+    <div id="acometidas" class="invisible expandeAcometidas">
+      {% for acometida in acometidas %}
+      <span class="material-icons derecha etiq editar{{elemento.id}} acometida{{loop.index}}" onclick="eliminarAcometida({{acometida.id}}, {{loop.index}})">delete</span>
+      <span id="etiqueta-11_{{loop.index}}" class="etiqueta etiq acometida{{loop.index}}">Orientación<br></span>
+      <span class="editar{{elemento.id}} acometida{{loop.index}}">{{acometida.orientacion}}<br></span>
+      <input id="valor-11_{{loop.index}}" type="text" class="ficha_ val valor editar{{elemento.id}} acometida{{loop.index}} invisible" name="acometidaexistente|{{acometida.id}}|orientacion" value="{{acometida.orientacion}}">
+
+      <span id="etiqueta-12_{{loop.index}}" class="etiqueta etiq acometida{{loop.index}}">Profundidad rasante (m)<br></span>
+      <span class="editar{{elemento.id}} acometida{{loop.index}}">{{acometida.altura}}<br></span>
+      <input id="valor-12_{{loop.index}}" type="text" class="ficha_ val valor editar{{elemento.id}} acometida{{loop.index}} invisible" name="acometidaexistente|{{acometida.id}}|altura" value="{{acometida.altura}}">
+
+      <span id="etiqueta-13_{{loop.index}}" class="etiqueta etiq acometida{{loop.index}}">Diámetro (mm)<br></span>
+      <span class="editar{{elemento.id}} acometida{{loop.index}}">Ø {{acometida.diametro}}<br></span>
+      <input id="valor-13_{{loop.index}}" type="text" class="ficha_ val valor editar{{elemento.id}} acometida{{loop.index}} invisible" name="acometidaexistente|{{acometida.id}}|diametro" value="{{acometida.diametro}}">
+
+      <span id="etiqueta-10_{{loop.index}}" class="etiqueta etiq acometida{{loop.index}}">Material<br></span>
+      <span class="editar{{elemento.id}} acometida{{loop.index}}">{{acometida.material}}<br></span>
+      <div class="grid_container grbot grid_botonera3 invisible editar{{elemento.id}} acometida{{loop.index}}">
+        <div class="boton panel bot boton-10_{{loop.index}} {% if acometida.material == 'Plástico' %}pulsado{% endif %}" onclick="editaInput('Plástico', '10_{{loop.index}}', this, '')">Plástico</div>
+        <div class="boton panel bot boton-10_{{loop.index}} {% if acometida.material == 'Formigón' %}pulsado{% endif %}" onclick="editaInput('Formigón', '10_{{loop.index}}', this, '')">Formig.</div>
+        <div class="boton panel bot boton-10_{{loop.index}} {% if acometida.material == 'Fibrocemento' %}pulsado{% endif %}" onclick="editaInput('Fibrocemento', '10_{{loop.index}}', this, '')">Fibroc.</div>
+      </div>
+      <input id="valor-10_{{loop.index}}" type="text" class="ficha_ acometida{{loop.index}} val invisible valor " name="acometidaexistente|{{acometida.id}}|material" value="{{acometida.material}}">
+      <div class="linea etiq acometida{{loop.index}}"></div>
+      {% endfor %}
+      <!-- SVG planta-->
+      <svg width="250" height="250">
+      
+        <rect x="0" y="0" stroke="black" fill="white" width="100%" height="100%"/>
+      
+        {% for acometida in acometidas %}
+        <rect x="115" y="45" width="20" height="30" transform="rotate({{cardinalP[acometida.orientacion]}} 125 125)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        <ellipse cx="125" cy="45" rx="10" ry="5" transform="rotate({{cardinalP[acometida.orientacion]}} 125 125)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endfor %}
+        {% for acometida in direcciones %}
+        {% if acometida.diametro: %}
+        <text x="110" y="32" transform="rotate({{cardinalP[acometida.orientacion]}} 125 125)" font-family="etelka_light_proregular" font-size="7pt" fill="black">Ø {{acometida.diametro}} mm</text>
+        {% else %}
+        <text x="115" y="32" transform="rotate({{cardinalP[acometida.orientacion]}} 125 125)" font-family="Helvetica" font-size="7pt" fill="black">Ø</text>
+        {% endif %}
+        {% endfor %}
+      
+          <circle cx="125" cy="125" r="50" stroke="black" stroke-width="2" fill="grey" />
+      
+      </svg>
+      <!-- SVG alzado-->
+      <svg width="250" height="250">
+
+        <rect x="0" y="0" stroke="black" fill="white" width="100%" height="100%"/>
+        <polygon points="117,60 160,60 160,190 85,190 85,95" style="fill:Rgba(255, 255, 255, 0.01);stroke:black;stroke-width:3" />
+        <!-- COTA TAPA 
+        #<line x1="235" y1="80" x2="320" y2="80" style="stroke-width:2;stroke:black"/>
+        <circle cx="235" cy='80' r="3" stroke="black" stroke-width="1" fill="black" />
+        <circle cx="320" cy='80' r="3" stroke="black" stroke-width="1" fill="black" />
+        <text x="255" y="75" font-family="etelka_light_proregular" font-size="7pt" fill="black">0,60 m</text>
+        -->
+        {% for acometida in acometidas %}
+        <!-- Dibujar las acometidas-->
+        <!-- Las sentencias "transform="translate(0,10)"" se aplica apara desplazar los colectores hacia abajo la distancia de su radio, para ajustar su altura ya que se dibuja desde el centro-->
+        {% if acometida.orientacion=="N": %}
+        <!-- NORTE -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="10" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:black;stroke-dasharray:5, 5" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="NL": %}
+         <!-- NORESTE -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="5" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:black;stroke-dasharray:5, 5" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="NO": %}
+        <!-- NOROESTE -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="5" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:black;stroke-dasharray:5, 5" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="O": %}
+        <!-- OESTE -->
+        <rect x="{{cardinalS[acometida.orientacion]}}" y="{{profundidad[acometida.id]}}" width="35" height="20" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" transform="translate(0, 10)" rx="5" ry="10" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="L": %}
+        <!-- ESTE -->
+        <rect x="{{cardinalS[acometida.orientacion]}}" y="{{profundidad[acometida.id]}}" width="35" height="20" fill='{{materiales[acometida.material]}}' style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" transform="translate(35, 10)" rx="5" ry="10" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="S": %}
+        <!-- SUR -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="10" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="SL": %}
+         <!-- SURESTE -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="5" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endif %}
+      
+        {% if acometida.orientacion=="SO": %}
+        <!-- SUROESTE -->
+        <ellipse cx="{{cardinalS[acometida.orientacion]}}" cy="{{profundidad[acometida.id]}}" rx="5" ry="10" transform="translate(0, 10)" fill="{{materiales[acometida.material]}}" style="stroke-width:2;stroke:'{{materiales[acometida.material]}}'" />
+        {% endif %}
+      
+        {% endfor %}
+      
+        <!-- COTAS -->
+        {% for acometida in direcciones %}
+        <!-- acotar las acometidas, previamente agrupadas por orientación para no superponer cotas-->
+        <!--{{loop.index}}   {{loop.last}} -->
+        {% if acometida.altura: %} 
+        {% if acometida.altura != datos_elemento.altura: %} <!-- acotar si la cota de las acometidas ES DIFERENTE a la profundidad del pozo-->
+        <line x1="{{cardinalD[acometida.orientacion]}}" y1='{{cota_y[acometida.id]}}' x2="{{cardinalD[acometida.orientacion]}}" y2="60" style="stroke-width:1;stroke:black"/>
+        <circle cx="{{cardinalD[acometida.orientacion]}}" cy='{{cota_y[acometida.id]}}' r="2" stroke="black" stroke-width="1" fill="black" />
+        <circle cx="{{cardinalD[acometida.orientacion]}}" cy='60' r="2" stroke="black" stroke-width="1" fill="black" />
+        <text x="{{cardinalX[acometida.orientacion]}}" y='{{text_y[acometida.id]}}' transform="rotate(90 {{cardinalX[acometida.orientacion]}}, {{text_y[acometida.id]}})" font-family="etelka_light_proregular" font-size="5pt" fill="black">{{acometida.altura}} m</text>
+        {% endif %}
+        {% endif %}
+      
+        {% endfor %} 
+        
+      
+        <!-- COTA PROFUNDIDAD -->
+        <!-- Posición variable en función de si existe acometida L u acometida O -->
+        <line x1="{{cotaprof}}" y1="60" x2="{{cotaprof}}" y2="190" style="stroke-width:2;stroke:black"/>
+        <circle cx="{{cotaprof}}" cy='190' r="3" stroke="black" stroke-width="1" fill="black" />
+        <circle cx="{{cotaprof}}" cy='60' r="3" stroke="black" stroke-width="1" fill="black" />
+        {% if not datos_elemento.altura: %}
+        <!-- Si no hay valor de altura puesto en el pozo, pone "H" como leyenda de cota -->
+        <text x="{{textprof}}" y="200" transform="rotate(90 {{textprof}}, 220)" font-family="etelka_light_proregular" font-size="5pt" fill="black">H</text>
+        {% else %}
+        <text x="{{textprof}}" y="120" transform="rotate(90 {{textprof}}, 120)" font-family="etelka_light_proregular" font-size="5pt" fill="black">{{datos_elemento.altura}} m</text>
+        {% endif %}
+      
+        <!-- COTA DIAMETRO -->
+        <line x1="85" y1="210" x2="160" y2="210" style="stroke-width:2;stroke:black"/>
+        <circle cx="85" cy='210' r="3" stroke="black" stroke-width="1" fill="black" />
+        <circle cx="160" cy='210' r="3" stroke="black" stroke-width="1" fill="black" />
+        {% if not datos_elemento.diametro: %}
+        <!-- Si no hay valor de diametro de pozo, pone "D" como leyenda de cota -->
+        <text x="115" y="220"  font-family="etelka_light_proregular" font-size="5pt" fill="black">D</text>
+        {% else %}
+        <text x="110" y="220" font-family="etelka_light_proregular" font-size="5pt" fill="black">{{datos_elemento.diametro}} m</text>
+        {% endif %}
+      
+      
+        </svg>
+    </div>
+    <span class="clicable invisible editar{{elemento.id}} val" onclick="nuevaAcometida()"><span class="material-icons" style="">add_circle_outline</span> Nova acometida</span>
+    <div class="linea val{{elemento.id}} invisible editar{{elemento.id}}"></div>
+
+
+    {% if inspecciones %}
+    <div class="linea"></div>
+    <!-- <span id="etiqueta-7" class="etiqueta etiq">Cargar inspeccións realizadas<br></span> -->
+    <span class="titulo_ficha t_ficha">Inspeccións<br></span>
+    <div  id="botones_fichas{{elemento.id}}" class="grid_container grbot grid_botonera2">
+      {% if inspecciones | length > 1 %}
+      <div class="boton panel bot" onclick="muestraFichaInspeccion({{elemento.id}}, 1)">Todas</div>
+      {% endif %}
+      {% for inspeccion in inspecciones %}
+      <div id="boton_inspeccion{{inspeccion.id}}" class="boton panel bot" onclick="muestraFichaInspeccion({{inspeccion.id}}, 0)">{{inspeccion.fecha[6:8]}}/{{inspeccion.fecha[4:6]}}/{{inspeccion.fecha[0:4]}} {{inspeccion.hora}}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </span>
+
+	<span onclick="actualizaElemento('')" class="invisible izquierda editado boton_upload clicable boton panel aceptar"><span class="material-icons">arrow_circle_up</span> Subir cambios</span>
+  <span class="check_upload invisible">
+    <span class="material-icons check" style="">check_circle</span> Cambios actualizados correctamente
+  </span>
+  <br class="confirmar invisible">
+  <span id="boton_confirmar" class="invisible confirmar clicable boton panel aceptar" onclick="ConfirmaActualizaElemento('elementos', '{{resultados.id}}')">
+    <span class="material-icons">check</span> Confirmar cambios
+  </span>
+  <br class="confirmar invisible"><br class="confirmar invisible"><br class="confirmar invisible">
+  <span class="invisible confirmar clicable boton panel cancelar" onclick="muestraFichaElemento({{resultados.id}}); boton_actualizar_pulsado = 0;">
+    <span class="material-icons">cancel</span> Cancelar cambios
+  </span>
+  <br class="confirmar invisible"><br class="confirmar invisible">
+</div>
+
+<script type="text/javascript">
+  var foto_principal = {% if not elemento.foto_principal %}0{% else %}1{% endif %}
+
+  $('.valor').keyup(function( event ) {
+    if (!boton_actualizar_pulsado) {
+      $(".boton_upload").show();
+      alargaMenu();
+      var indice = this.id.split("-")[1];
+      $("#etiqueta-"+indice).addClass("editado");
+      $(this).addClass("editado");
+    }
+  });
+</script>

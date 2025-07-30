@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<title>Inventario</title>
+	<script src="static/js/jquery-3.5.1.min.js"></script>
+	<link rel="stylesheet" href="static/css/leaflet.css" crossorigin=""/>
+	<link rel="icon" href="{{url_for('static', filename='/images/CZ_FAV.png')}}" type="image/png"/>
+	<script src="static/js/leaflet.js" crossorigin=""></script>
+	<script src="static/js/imprimir_inventario.js" crossorigin=""></script>
+	<link rel="stylesheet" href="{{url_for('static', filename='/css/estilo_imprimir.css')}}">
+	<script type="text/javascript">const mq = window.matchMedia( "(min-width: 968px)" );</script>
+</head>
+
+<body>
+	
+	<div class="todo">
+	{% for elemento in elementos %}
+		<div class="pagina">
+			<div class="bloque">
+				{% include "/html/imprimir/encabezado.html" %}
+			</div>
+			<div class="bloque">			
+				<div class="rotulo">
+					REFERENCIA ELEMENTO
+				</div>
+				<div class="contenido_bloque grid_columna2">
+					<div class="columna">
+						<span class="etiqueta">Id:</span>
+						<span class="valor">E{{elemento.id}}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Nome:</span>
+						<span class="valor">{% if elemento.nombre_corto %}{{elemento.nombre_corto}}{% else %}-{% endif %}</span>
+					</div>
+				</div>
+			</div>
+			<div class="bloque">
+
+				<div class="contenido_bloque grid_columna1">
+					<div id="mapid{{elemento.id}}" class="mapa_pequeno"></div>
+				</div>
+				<div class="contenido_bloque grid_columna3">
+					<div class="columna">
+						<span class="etiqueta">Inventariado por:</span>
+						<span class="valor">{% if elemento.inventariado_por %}{{elemento.inventariado_por}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Data:</span>
+						<span class="valor">{% if elemento.fecha %}{{elemento.fecha | fecha_bonita}}{% else %}-{% endif %}</span>
+					</div>
+				
+					<div class="columna">
+						<span class="etiqueta">Tipo:</span>
+						<span class="valor">{% if elemento.tipo %}{{elemento.tipo}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Subtipo:</span>
+						<span class="valor">{% if elemento.subtipo %}{{elemento.subtipo}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Coord. X:</span>
+						<span class="valor">{{ "x" | convierte_ETRS(elemento.latitud, elemento.longitud) }}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Coord. Y:</span>
+						<span class="valor">{{ "y" | convierte_ETRS(elemento.latitud, elemento.longitud) }}</span>
+					</div>
+				</div>
+			</div>
+			<div class="bloque">
+				<div class="contenido_bloque grid_columna1">
+					<div class="columna">
+						<span class="etiqueta">Descrición:</span>
+						<span class="valor">{% if elemento.descripcion %}{{elemento.descripcion}}{% else %}-{% endif %}</span>
+					</div>
+				</div>
+			</div>
+			<div class="bloque">
+				{% for medicion in mediciones if medicion.id_elemento == elemento.id %}
+				{% if loop.first %}<div class="rotulo">
+					MEDICIÓNS
+				</div>{% endif %}
+				<div class="contenido_bloque grid_mediciones">
+					<div class="columna">
+						<span class="etiqueta">{{medicion.etiqueta}}</span>
+					</div>
+					<div class="columna centrado">
+						<span class="etiqueta">{{medicion.etiqueta1}}</span><br>
+						<span class="valor">{% if medicion.valor1 %}{{medicion.valor1 | numero_bonito}} {{medicion.unidades1}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna centrado">
+						<span class="etiqueta">{{medicion.etiqueta2}}</span><br>
+						<span class="valor">{% if medicion.valor2 %}{{medicion.valor2 | numero_bonito}} {{medicion.unidades2}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna centrado">
+						<span class="etiqueta">{{medicion.etiqueta3}}</span><br>
+						<span class="valor">{% if medicion.valor3 %}{{medicion.valor3 | numero_bonito}} {{medicion.unidades3}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna centrado">
+						<span class="etiqueta">Total</span><br>
+						<span class="valor">{% if medicion.unidades1 and medicion.unidades2 and medicion.unidades3 %}
+							{{(medicion.valor1 * medicion.valor2 * medicion.valor3) | numero_bonito}}
+							{{(medicion.unidades1 + medicion.unidades2 + medicion.unidades3) | corrige_unidades}}{% else %}
+							erro nas medicións{% endif %}
+						</span>
+					</div>
+				</div>
+					{% endfor %}
+			</div>
+			<div class="no_bloque">
+				<div class="rotulo">
+					INSPECCIÓNS
+				</div>
+				{% for inspeccion in inspecciones if elemento.id == inspeccion.id_elemento %}
+				<div class="contenido_bloque grid_columna2">
+					<div class="columna">
+						<span class="etiqueta">Id:</span>
+						<span class="valor">I{{inspeccion.id}}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Data:</span>
+						<span class="valor">{% if inspeccion.fecha %}{{inspeccion.fecha | fecha_bonita}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Inspector:</span>
+						<span class="valor">{% if inspeccion.inspector %}{{inspeccion.inspector}}{% else %}-{% endif %}</span>
+					</div>
+					<div class="columna">
+						<span class="etiqueta">Crítico:</span>
+						<span class="valor">{% if inspeccion.critico %}Si{% else %}Non{% endif %}</span>
+					</div>
+				</div>
+				<div class="contenido_bloque grid_columna2">
+					<div class="contenedor_foto alin_izquierda">{% if inspeccion.foto_principal %}
+						<img id="foto_elemento" src="/static_p/fotos/{% if not inspeccion.foto_principal %}sin_foto.png{% else %}{{inspeccion.foto_principal}}{% endif %}" alt="Foto">
+					{% endif %}</div>
+					<div class="contenedor_foto alin_izquierda">{% if inspeccion.foto_secundaria %}
+						<img id="foto_elemento" src="/static_p/fotos/{% if not inspeccion.foto_secundaria %}sin_foto.png{% else %}{{inspeccion.foto_secundaria}}{% endif %}" alt="Foto">
+					{% endif %}</div>
+				</div>
+				<div class="contenido_bloque grid_columna1">
+					<div class="columna">
+						<span class="etiqueta">Comentarios:</span>
+						<span class="valor">{% if inspeccion.comentarios %}{{inspeccion.comentarios}}{% else %}-{% endif %}</span>
+					</div>
+				</div>
+				{% if (loop.index == 1 or (loop.index > 1 and (loop.index - 1 ) % 3 ==  0) ) and not loop.last %}
+					<div class="pie_pagina">Páx. <span class="numero_pag"></span>  | E. {{elemento.id}}</div>
+				</div></div> <!--cierre .no_bloque y .pagina-->
+						<div class="pagina saltopagina">
+							<div class="no_bloque">
+								{% include "/html/imprimir/encabezado.html" %}
+								<div class="rotulo">
+									INSPECCIÓNS
+								</div>
+
+
+					{% endif %}
+				{% endfor %}
+			</div>
+			<div class="pie_pagina">Páx. <span class="numero_pag"></span> | E. {{elemento.id}}</div>
+		</div>
+		<div class="saltopagina"></div>
+		<!-- </div> -->
+		{% endfor %}
+	</div>
+
+	<script src="static/js/mapa_base.js" crossorigin=""></script>
+	<script>{%include "js/mapa_imprimir_elem.js" %}</script>
+</body>

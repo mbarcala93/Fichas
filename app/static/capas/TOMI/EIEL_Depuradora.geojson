@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "TOMI_Depuradora",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { }, "geometry": { "type": "Point", "coordinates": [ -8.751764433944382, 41.954229731026558 ] } }
+]
+}

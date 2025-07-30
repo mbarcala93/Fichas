@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+  <title>Ficha elemento {{industria.sistema}}_{{industria.cod_industria}}</title>
+	<link rel="stylesheet" href="static/css/leaflet.css" crossorigin=""/>
+	<link rel="icon" href="{{url_for('static', filename='/images/CZ_FAV.png')}}" type="image/png"/>
+	<script src="static/js/leaflet.js" crossorigin=""></script>
+	<link rel="stylesheet" href="{{url_for('static', filename='/css/estilo_imprimir.css')}}">
+	<script type="text/javascript">const mq = window.matchMedia( "(min-width: 968px)" );</script>
+</head>
+
+
+<body>
+	<!-- <div class="pie_pagina">
+	<span id="num_pax1" class="num_pag"></span>
+</div> -->
+	<div class="cabecera">
+		<!-- <div class="encabezado" style=""> -->
+			<div id="logos">
+				<div class="izquierda">
+					<img id="logoXunta" src="{{url_for('static', filename='/images/logo_augas.png')}}" alt="augas">
+				</div>
+
+				<div class="derecha">
+					<img id="logoAT" src="{{url_for('static', filename='/images/logoCZ.svg')}}" alt="AT">
+				</div>
+			</div>
+			<div class="nome_proxecto">
+				<div>
+					Permiso de vertedura industrial ao sistema público de saneamento e depuración de {% if industria.razon_social %}{{industria.razon_social}}{% else %}-{% endif %}.
+				</div>
+			</div>
+	</div>
+	<div id="" class="pagina">
+
+		<div class="bloque">
+			<div class="rotulo">
+				A. Datos xerais do solicitante
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				<div class="">
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Razón social da empresa:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.razon_social %}{{industria.razon_social}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">CIF/NIF:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.cif %}{{industria.cif}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Representante:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.nome_interlocutor %}{{industria.nome_interlocutor}}{% else %}-{% endif %}, {% if industria.cargo %}{{industria.cargo}}{% else %}-{% endif %}</span><br>
+							<span class="valor">{% if industria.DNI %}{{industria.DNI}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>					
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Dirección social:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.direccion %}{{industria.direccion}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Dirección do establecemento:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.direccion %}{{industria.direccion}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+				</div>
+
+				<div class="">
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Acceso ao punto de vertedura:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.observaciones %}{{industria.observaciones}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Localización do punto de vertedura:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">UTM X: {% if coordenadas.PV %}{{coordenadas.PV[0] | int | numero_bonito}}{% endif %} <br>  UTM Y: {% if coordenadas.PV %}{{coordenadas.PV[1] | int | numero_bonito}}{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Características da actividade:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.actividade %}{{industria.actividade}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Sistema de saneamento:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.sistema %}{{industria.sistema}}{% endif %}</span><br class="largo">
+						</div>
+					</div>
+					
+				</div>
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				<div class="contenedor_foto">
+					<img id="foto_industria" src="/static_p/fotos/{% if not industria.ruta_foto %}sin_foto.png{% else %}{{industria.ruta_foto}}{% endif %}" alt="Foto">
+				</div>
+				<div id="mapid" class="mapa_pequeno"></div>
+			</div>
+		</div>
+
+		<div class="bloque">
+			<div class="rotulo">
+				B. Datos da vertedura
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				<div class="">
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Límites de vertido:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Os parámetros establecidos no Anexo III do Decreto 141/2012</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Caudal de vertido:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Caudal medio diario: - m3/día <br> Caudal máximo diario: - m3/día <br> Caudal máximo horario: - m3/día</span><br class="largo">
+						</div>
+					</div>
+
+					
+				</div>
+
+				<div class="">
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Explotador do servizo municipal de saneamento:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">-</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Data de concesión do permiso de vertido:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">xx/xx/xxxx</span><br class="largo">
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+		<div class="bloque">
+			<div class="rotulo">
+				C. Datos da ordenanza municipal
+			</div>
+			<div class="contenido_bloque grid_columna2">
+				<div class="">
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Ordenanza:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Regulamento do Servizo Municipal de Abastecemento de Auga e Saneamento</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Data de publicación no Boletín Oficial:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">xx/xx/xxxx</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Observacións:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">{% if industria.observacions_pv %}{{industria.observacions_pv}}{% else %}-{% endif %}</span><br class="largo">
+						</div>
+					</div>
+
+					
+				</div>
+
+				<div class="">
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Fai referencia ao permiso de verteduras das UND:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Non</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Dispón dun procedemento con réxime sancionador:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Non</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">Cumpre cos límites de vertidos indicados no RD141/2012:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Non</span><br class="largo">
+						</div>
+					</div>
+
+					<div class="contenido_sub_bloque grid_columna2">
+						<div class="columna">
+							<span class="etiqueta">O regulamento está adecuadamente enmarcado no ámbito do RD141/2012:</span><br class="largo">
+						</div>
+						<div class="columna">
+							<span class="valor">Non</span><br class="largo">
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+
+
+
+	</div>
+
+
+	<script src="static/js/mapa_base.js" crossorigin=""></script>
+	<script>{%include "js/mapa_industria_permiso.js" %}</script>
+</body>
