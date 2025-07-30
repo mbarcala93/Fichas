@@ -354,9 +354,9 @@ def pruebas_IMPRIMIR(usuario, id=None):
                 'LEFT JOIN fotos f ON e.foto_principal = f.id ' +
                 'LEFT JOIN inspecciones i ON e.id = i.id_elemento ' +
                 #'WHERE f.tabla = "red" AND e.cod_edar = "BARRO" AND i.fecha > "20250300" GROUP BY e.id'
-                'WHERE e.cod_edar = "BARRO" AND i.fecha > "20250300" GROUP BY e.id')
+                'WHERE e.cod_edar = "BARRO" AND i.fecha > "20250500" GROUP BY e.id')
     elementos = cur.fetchall()
-    cur.execute('SELECT * FROM elementos LEFT JOIN inspecciones ON elementos.id = inspecciones.id_elemento WHERE cod_edar="BARRO" AND inspecciones.fecha > "20250300" GROUP BY elementos.id')
+    cur.execute('SELECT * FROM elementos LEFT JOIN inspecciones ON elementos.id = inspecciones.id_elemento WHERE cod_edar="BARRO" AND inspecciones.fecha > "20250500" GROUP BY elementos.id')
     datos=cur.fetchall()    
     lista_elementos=lista_id(elementos)    
     coordenadas = localizacion(datos)[0]
@@ -365,7 +365,7 @@ def pruebas_IMPRIMIR(usuario, id=None):
     acometidas=cur.fetchall()
     cur.execute("SELECT * FROM acometidas inner join elementos on acometidas.id_elemento = elementos.id WHERE elementos.cod_edar = 'BARRO' order by acometidas.orientacion")
     direcciones = cur.fetchall()
-    cur.execute("SELECT * FROM inspecciones WHERE fecha > '20250300' AND id_elemento in ({}) ORDER BY fecha ASC, hora ASC ".format(lista_elementos))
+    cur.execute("SELECT * FROM inspecciones WHERE fecha > '20250500' AND id_elemento in ({}) ORDER BY fecha ASC, hora ASC ".format(lista_elementos))
     inspeccions = cur.fetchall()
     lista_inspeccions=lista_id(inspeccions) 
     cur.execute("SELECT * FROM mediciones WHERE id_inspeccion in ({})".format(lista_inspeccions))
