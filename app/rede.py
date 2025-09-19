@@ -350,11 +350,11 @@ def pruebas_IMPRIMIR(usuario, id=None):
     from app.auxiliar import extrae_id, lista_id, dacom, imaxes, localizacion, datos_croquis, dicroquis
     db = get_db()
     cur = db.cursor()
-    cur.execute('SELECT e.*, f.ruta as ruta_foto, f.* FROM elementos e ' +
-                'LEFT JOIN fotos f ON e.foto_principal = f.id ' +
-                'LEFT JOIN inspecciones i ON e.id = i.id_elemento ' +
+    cur.execute('SELECT DISTINCT e.*, f.ruta as ruta_foto, f.* FROM elementos e ' +
+                'JOIN inspecciones i ON i.id_elemento = e.id ' +
+                'JOIN fotos f ON f.id_tabla = i.id ' +
                 #'WHERE f.tabla = "red" AND e.cod_edar = "BARRO" AND i.fecha > "20250300" GROUP BY e.id'
-                'WHERE e.cod_edar = "COTOBADE" AND i.fecha > "20250000" GROUP BY e.id')
+                'WHERE e.cod_edar = "COTOBADE" AND i.fecha > "20250000" AND f.etiqueta = "Interior" GROUP BY e.id')
     elementos = cur.fetchall()
     cur.execute('SELECT * FROM elementos LEFT JOIN inspecciones ON elementos.id = inspecciones.id_elemento WHERE cod_edar="COTOBADE" AND inspecciones.fecha > "20250000" GROUP BY elementos.id')
     datos=cur.fetchall()    
@@ -453,7 +453,7 @@ def pruebas_IMPRIMIR(usuario, id=None):
                 "PEAD": "blue",
                 "H": "grey"
                 }
-    plantilla = "html/imprimir/ficha_elemento_imprimir.html"    
+    plantilla = "html/imprimir/ficha_elemento_imprimir_horizontal.html"    
 
     return render_template( plantilla,
                             elementos=elementos,

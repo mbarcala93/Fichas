@@ -41,7 +41,7 @@ def tiempo_sesion(tiempo=None):
 
 def connect_db():
     """Connects to the specific database."""
-    BBDD = '../redes_COTO.sqlite'
+    BBDD = '../redes.sqlite'
     # if session.get('test'):
     #     BBDD = './test/sisbagal_test.sqlite'
     rv = sqlite3.connect(path.join(app.root_path, BBDD))
