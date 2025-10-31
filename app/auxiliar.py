@@ -41,7 +41,7 @@ def tiempo_sesion(tiempo=None):
 
 def connect_db():
     """Connects to the specific database."""
-    BBDD = '../redes_COTO.sqlite'
+    BBDD = '../redes.sqlite'
     # if session.get('test'):
     #     BBDD = './test/sisbagal_test.sqlite'
     rv = sqlite3.connect(path.join(app.root_path, BBDD))
@@ -144,8 +144,8 @@ def dacom(elementos, acometidas):
 def imaxes(fotos, inspeccions):
     imagenes=[]
     for foto in fotos:
-        imagenes.append(foto["id_tabla"])
-        #imagenes.append(foto["id_inspeccion"]) 
+        #imagenes.append(foto["id_tabla"])
+        imagenes.append(foto["id_inspeccion"]) 
     fotografias={}
     for inspeccion in inspeccions:
         fotografias[inspeccion["id"]]=imagenes.count(inspeccion["id"])

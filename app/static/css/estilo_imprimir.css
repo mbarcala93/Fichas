@@ -392,6 +392,12 @@ br.largo {
   text-align:center
 }
 
+.grid_columna5HZ {
+  grid-template-columns: 10% 10% 10% 20% 49.4%;
+  margin: 2.5px 10px 2.5px 10px;
+  text-align:center
+}
+
 .grid_columna4 {
   grid-template-columns: 1fr 1fr 1fr 1fr;
 }

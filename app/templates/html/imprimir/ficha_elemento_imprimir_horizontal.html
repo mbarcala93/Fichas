@@ -5,7 +5,7 @@
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="noindex">
-  <title>Inventario Inspecciones Sistema de Saneamento - Cariño</title>
+  <title>Inventario Inspecciones Sistema de Saneamento - Melide</title>
 	<link rel="stylesheet" href="static/css/leaflet.css" crossorigin=""/>
 	<link rel="icon" href="{{url_for('static', filename='/images/CZ_FAV.png')}}" type="image/png"/>
 	<script src="static/js/leaflet.js" crossorigin=""></script>
@@ -51,7 +51,7 @@
 		</div>
 		<div class="nome_proxecto">
 			<div class="">
-				Rede de Saneamento vencellada á EDAR de Cariño <br>
+				Rede de Saneamento vencellada á EDAR de Melide <br>
 				Inventario de Elementos Inspeccionados
 			</div>
 		</div>		
@@ -136,10 +136,18 @@
 				</div>
 				<div class="contenido_sub_bloque grid_columna2HZ">
 					<div class="columna">
+					{% if elemento.diametro == "" or elemento.diametro is none  %}
+						<span class="etiqueta">Dimensións:</span><br class="largo">
+					{%else%}
 						<span class="etiqueta">Diámetro:</span><br class="largo">
+					{%endif%}
 					</div>
 					<div class="columna">
-						<span class="valor">{% if elemento.diametro %}{{elemento.diametro}} cm{% else %}-{% endif %}</span><br class="largo">
+						{% if elemento.diametro == "" or elemento.diametro is none %}
+						<span class="valor">{{elemento.longitud }} x {{elemento.anchura}} m²</span><br class="largo">
+						{% else  %}
+						<span class="valor">{% if elemento.diametro %}{{elemento.diametro}} m{% else %}-{% endif %}</span><br class="largo">
+						{%endif%}
 					</div>
 				</div>
 				<div class="contenido_sub_bloque grid_columna2HZ">
@@ -163,12 +171,10 @@
 						<span class="etiqueta">Aliviadoiro:</span><br class="largo">
 					</div>
 					<div class="columna">
-						<span class="valor">{% if elemento.aliviadero %}
-											{% if elemento.aliviadero == 0 %}
+						<span class="valor">{% if elemento.aliviadero == 0 %}
 											Non
 											{% elif elemento.aliviadero == 1 %}
-											Si
-											{% endif %}																							
+											Si																							
 											{% else %}-{% endif %}</span><br class="largo">
 					</div>
 				</div>
@@ -196,12 +202,15 @@
 				Inspeccións
 			</div>
 		</div>		
-		<div class="contenido_bloque grid_columna4HZ">
+		<div class="contenido_bloque grid_columna5HZ">
 			<div class="rotulo3HZ">
 				Data
 			</div>
 			<div class="rotulo3HZ">
 				Hora
+			</div>
+			<div class="rotulo3HZ">
+				Estado
 			</div>
 			<div class="rotulo3HZ">
 				Medicións
@@ -213,7 +222,7 @@
 		
 
 		{% for inspeccion in inspeccions if inspeccion.id_elemento == elemento.id %}
-		<div class="contenido_sub_bloque grid_columna4HZ">
+		<div class="contenido_sub_bloque grid_columna5HZ">
 			<div class="columnaC">
 				<span class="valor">{% if inspeccion.fecha %}
 					{{ inspeccion.fecha[6:8] }}/{{ inspeccion.fecha[4:6] }}/{{ inspeccion.fecha[0:4] }}							
@@ -222,7 +231,18 @@
 			<div class="columnaC">
 				<span class="valor">{% if inspeccion.hora %}{{inspeccion.hora}}{% else %}-{% endif %}</span><br class="largo">
 			</div>
-			<div class="">
+			<div class="columnaC">
+				<span class="valor">{% if inspeccion.estado == 0 %}
+								Deficiente								
+								{% elif inspeccion.estado == 1 %}
+								Regular								
+								{% elif inspeccion.estado == 2 %}
+								Bo																
+								{% else %}
+								-
+								{% endif %}</span><br class="largo">
+			</div>
+			<div class="columnaC">
 			{% for medicion in mediciones if medicion.id_inspeccion == inspeccion.id%}	
 					<div class="contenido_sub_bloque grid_columna2AC">
 						<div class="columnaM">
@@ -1065,7 +1085,7 @@
 			<div class="rotuloINSPHZ">
 				{{elemento.tipo_elemento}} {{elemento.id}} - Inspección I{{'%02d' %(loop.index)}}
 			</div>
-			<div class="contenido_bloque grid_columna2">
+			<!--<div class="contenido_bloque grid_columna2">
 				
 				<div class="">
 					<div class="rotuloHZ">Datos da inspección</div>
@@ -1149,7 +1169,7 @@
 					{% endfor %}
 										
 				</div>
-			</div>
+			</div>-->
 			<div class="contenido_bloque grid_columna1">
 					<div class="rotuloHZ">Fotos da inspección</div>
 			</div>
@@ -1165,7 +1185,9 @@
 			{% if fotografias[inspeccion.id] < 4 %}
 			<div class="contenido_bloque grid_columna3">
 			{% elif fotografias[inspeccion.id] < 9 %}
-			<div class="contenido_bloque grid_columna4">	
+			<div class="contenido_bloque grid_columna4">
+			{% elif fotografias[inspeccion.id] < 15 %}
+			<div class="contenido_bloque grid_columna5">	
 			{%else%}
 			<div class="contenido_bloque grid_columna6">	
 			{% endif %}
@@ -1175,9 +1197,9 @@
 						<div class="contenedor_foto">
 							<img id="foto_elemento_inspeccion" src="/static_p/fotos/{% if not elemento.foto_principal %}sin_foto.png{% else %}{{foto.ruta}}{% endif %}" alt="Foto">
 						</div>
-						<div>
+						<!--<div>
 							<span class="etiquetaF">Foto {{foto.etiqueta}}</span>
-						</div>						
+						</div>-->					
 					</div>					
 				</div>
 			{% endfor %}				
