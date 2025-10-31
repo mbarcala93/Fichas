@@ -354,24 +354,24 @@ def pruebas_IMPRIMIR(usuario, id=None):
                 'LEFT JOIN fotos f ON e.foto_principal = f.id ' +
                 'LEFT JOIN inspecciones i ON e.id = i.id_elemento ' +
                 #'WHERE f.tabla = "red" AND e.cod_edar = "BARRO" AND i.fecha > "20250300" GROUP BY e.id'
-                'WHERE e.cod_edar = "COTOBADE" AND i.fecha > "20250000" GROUP BY e.id')
+                'WHERE e.cod_edar = "BARRO" AND i.fecha > "20251029" GROUP BY e.id')
     elementos = cur.fetchall()
-    cur.execute('SELECT * FROM elementos LEFT JOIN inspecciones ON elementos.id = inspecciones.id_elemento WHERE cod_edar="COTOBADE" AND inspecciones.fecha > "20250000" GROUP BY elementos.id')
+    cur.execute('SELECT * FROM elementos LEFT JOIN inspecciones ON elementos.id = inspecciones.id_elemento WHERE cod_edar="BARRO" AND inspecciones.fecha > "20250000" GROUP BY elementos.id')
     datos=cur.fetchall()    
     lista_elementos=lista_id(elementos)    
     coordenadas = localizacion(datos)[0]
     latilong = localizacion(datos)[1]
-    cur.execute("SELECT * FROM acometidas ac inner join elementos e on ac.id_elemento = e.id where e.cod_edar = 'COTOBADE' order by ac.orientacion")  
+    cur.execute("SELECT * FROM acometidas ac inner join elementos e on ac.id_elemento = e.id where e.cod_edar = 'BARRO' order by ac.orientacion")  
     acometidas=cur.fetchall()
-    cur.execute("SELECT * FROM acometidas inner join elementos on acometidas.id_elemento = elementos.id WHERE elementos.cod_edar = 'COTOBADE' order by acometidas.orientacion")
+    cur.execute("SELECT * FROM acometidas inner join elementos on acometidas.id_elemento = elementos.id WHERE elementos.cod_edar = 'BARRO' order by acometidas.orientacion")
     direcciones = cur.fetchall()
     cur.execute("SELECT * FROM inspecciones WHERE fecha > '20250000' AND id_elemento in ({}) ORDER BY fecha ASC, hora ASC ".format(lista_elementos))
     inspeccions = cur.fetchall()
     lista_inspeccions=lista_id(inspeccions) 
     cur.execute("SELECT * FROM mediciones WHERE id_inspeccion in ({})".format(lista_inspeccions))
     mediciones=cur.fetchall()
-    cur.execute("SELECT * FROM fotos WHERE fotos.tabla ='red' AND id_tabla in ({})".format(lista_inspeccions))
-    #cur.execute("SELECT * FROM fotos WHERE id_inspeccion in ({})".format(lista_inspeccions))
+    #cur.execute("SELECT * FROM fotos WHERE fotos.tabla ='red' AND id_tabla in ({})".format(lista_inspeccions))
+    cur.execute("SELECT * FROM fotos WHERE id_inspeccion in ({})".format(lista_inspeccions))
     fotos=cur.fetchall()
     fotografias=imaxes(fotos, inspeccions)
     profundidad=dicroquis(acometidas, elementos)[1]
@@ -388,6 +388,7 @@ def pruebas_IMPRIMIR(usuario, id=None):
                 if acometida["id_elemento"] == elemento["id"]:
                     if elemento["altura"] != 0:
                         if profundidad[acometida["id"]] != "":
+                            print([acometida["id"]])
                             profundidad[acometida["id"]]=profundidad[acometida["id"]]*80/elemento["altura"]+89
                             cota_y[acometida["id"]]=profundidad[acometida["id"]]+20
                             text_y[acometida["id"]]=cota_y[acometida["id"]]/1.5
@@ -453,7 +454,7 @@ def pruebas_IMPRIMIR(usuario, id=None):
                 "PEAD": "blue",
                 "H": "grey"
                 }
-    plantilla = "html/imprimir/ficha_elemento_imprimir.html"    
+    plantilla = "html/imprimir/ficha_elemento_imprimir_horizontal.html"    
 
     return render_template( plantilla,
                             elementos=elementos,
